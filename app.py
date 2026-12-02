@@ -1,111 +1,68 @@
-import math
 from dataset import build_graph
-
 
 def main():
 
-    print("========== POWER GRID PLANNER ==========")
-    # Input installation cost per meter
-    while True:
-        try:
-            cost_per_meter = float(
-                input("Enter installation cost per meter (PHP): ")
-            )
+    graph, errors = build_graph()
 
-            # Validate the input
-            if not math.isfinite(cost_per_meter) or cost_per_meter <= 0:
-                print("Installation cost must be a positive, finite number.")
-                continue
+    print("\n===== CAMPUS TRANSPORTATION GUIDE =====")
 
-            break
-
-        except ValueError:
-            print("Invalid input. Please enter a numerical value.")
-
-    # Construct the graph using the user-defined installation rate
-    graph, errors = build_graph(cost_per_meter)
-
-    print(f"\nInstallation Rate: PHP {cost_per_meter:,.2f}/meter")
-
-    # Display node dataset
-    print("\n================ NODE DATASET ================")
+    print("\n===== NODE DATASET =====")
 
     print(
         f"{'ID':<5}"
-        f"{'LABEL':<8}"
-        f"{'NAME':<30}"
-        f"{'ABBR':<10}"
-        f"{'HOURS/DAY':>12}"
-        f"{'POWER (kW)':>15}"
-        f"{'ENERGY (kWh/day)':>20}"
+        f"{'NAME':<35}"
+        f"{'ABBR':<12}"
+        f"{'TYPE':<15}"
     )
 
     for node in graph.get_all_nodes():
 
         print(
             f"{node.id:<5}"
-            f"{node.label or '-':<8}"
             f"{node.name:<35}"
-            f"{node.abbreviation:<10}"
-            f"{node.operating_hours:>12}"
-            f"{node.power_demand:>15.2f}"
-            f"{node.daily_energy:>20.2f}"
+            f"{node.abbreviation:<12}"
+            f"{node.node_type:<15}"
         )
 
-    # Display edge dataset
-    print("\n================ EDGE DATASET ================")
+    print("\n===== EDGE DATASET =====")
 
     print(
-        f"{'ID':<6}"
+        f"{'ID':<8}"
         f"{'SOURCE':<12}"
         f"{'DESTINATION':<15}"
         f"{'DISTANCE (m)':>15}"
-        f"{'COST (PHP)':>18}"
+        f"{'DIRECTION':>15}"
     )
 
     for edge in graph.get_all_edges():
 
-        print(
-            f"{edge.id:<6}"
-            f"{edge.source:<12}"
-            f"{edge.destination:<15}"
-            f"{edge.distance:>15,.2f}"
-            f"{edge.cost:>18,.2f}"
+        direction = (
+            "Two-way" if edge.bidirectional
+            else "One-way"
         )
 
-    # Display rejected edge records
-    if errors:
+        print(
+            f"{edge.id:<8}"
+            f"{edge.source:<12}"
+            f"{edge.destination:<15}"
+            f"{edge.distance:>15.2f}"
+            f"{direction:>15}"
+        )
 
-        print("\n===== DATASET ERRORS =====")
+    print("\n===== GRAPH INFORMATION =====")
+
+    print("Total nodes:", graph.get_node_count())
+    print("Total edges:", graph.get_edge_count())
+    print("Strongly connected:", graph.is_connected())
+    print("Isolated nodes:", graph.get_isolated_nodes())
+    print("Valid graph:", graph.validate_graph())
+
+    if errors:
+        print("\n===== ERRORS =====")
 
         for error in errors:
             print(error)
 
-    # Display graph validation results
-    graph.display_graph()
-
-    # Check project requirements
-    print("\n===== PROJECT REQUIREMENTS =====")
-
-    print(
-        "Minimum 20 edges:",
-        "PASSED" if graph.get_edge_count() >= 20
-        else "FAILED"
-    )
-
-    print(
-        "Connected graph:",
-        "PASSED" if graph.is_connected()
-        else "FAILED"
-    )
-
-    print(
-        "Dataset validation:",
-        "PASSED" if graph.validate_graph() and not errors
-        else "FAILED"
-    )
-
 
 if __name__ == "__main__":
-
     main()
