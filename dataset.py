@@ -1,8 +1,6 @@
 import math
 from graph import Node, Edge, Graph
 
-
-
 # ID, Name, Abbreviation, Operating Hours, Power Demand
 NODE_DATA = [
     (0, "CSM", "CSM", 24, 120, "A"),

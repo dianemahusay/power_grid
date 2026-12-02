@@ -1,7 +1,6 @@
 import math
 from collections import deque
 
-
 class Node:
 
     def __init__(self, node_id, name, abbreviation,

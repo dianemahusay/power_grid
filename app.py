@@ -5,7 +5,6 @@ from dataset import build_graph
 def main():
 
     print("========== POWER GRID PLANNER ==========")
-
     # Input installation cost per meter
     while True:
         try:
