@@ -3,7 +3,6 @@
 # still connects every building and intersection
 # Edge weight = road distance in meters
 
-
 # UNION-FIND (tracks which nodes are already connected)
 class UnionFind:
     def __init__(self, nodes):
@@ -38,7 +37,6 @@ class UnionFind:
             self.rank[root_a] += 1
 
         return True
-
 
 # KRUSKAL'S ALGORITHM
 # Each road is (source, destination, distance, edge_id)
@@ -80,7 +78,6 @@ def kruskal_mst(nodes, roads):
         "connected": len(nodes) > 0 and len(core_roads) == len(nodes) - 1
     }
 
-
 # BUILD THE CORE ROAD NETWORK FROM A GRAPH (main function for app.py / UI)
 def build_road_network_mst(graph):
     nodes = [node.abbreviation for node in graph.get_all_nodes()]
@@ -92,7 +89,6 @@ def build_road_network_mst(graph):
     ]
 
     return kruskal_mst(nodes, roads)
-
 
 # DISPLAY RESULT
 def print_mst_result(result):
