@@ -15,37 +15,37 @@ st.set_page_config(
 # UPMin Campus coordinates mapped to your dataset.py abbreviations
 UPMIN_COORDS = {
     # --- BUILDINGS (Matched to OpenStreetMap labels in your screenshot) ---
-    "ADMIN": (7.0853, 125.4848),  # CHSS Admin Building (west of Oblation Circle)
-    "SOM": (7.0868, 125.4838),  # School of Management (north, University Ave)
-    "LIB": (7.0846, 125.4836),  # UP Mindanao Library (west-center)
+    "ADMIN": (7.0857, 125.4849),  # CHSS Admin Building (west of Oblation Circle)
+    "SOM": (7.0870, 125.4841),  # School of Management (north, University Ave)
+    "LIB": (7.0848, 125.4838),  # UP Mindanao Library (west-center)
     "EBL": (
-        7.0836,
+        7.0840,
         125.4852,
     ),  # Elias B. Lopez Dormitory Hall (south of Bagobo Rd)
     "KAL": (
-        7.0842,
-        125.4871,
+        7.0849,
+        125.4867,
     ),  # Kalimudan Covered Court (east, past Student Center Lane)
-    "CSM": (7.0865, 125.4818),  # College of Science & Math (further west)
-    "CARIM": (7.0866, 125.4827),  # Between CSM and University Ave / SOM
-    "CCOM": (7.0868, 125.4846),  # Cultural Complex (east of SOM along Univ Ave)
-    "SCOM": (7.0888, 125.4822),  # Sports Complex / DHK (northwest campus)
+    "CSM": (7.0836, 125.4773),  # College of Science & Math (further west)
+    "CARIM": (7.0845, 125.4793),  # Between CSM and University Ave / SOM
+    "CCOM": (7.0867, 125.4813),  # Cultural Complex (east of SOM along Univ Ave)
+    "SCOM": (7.0864, 125.4717),  # Sports Complex / DHK (northwest campus)
     # --- INTERSECTIONS (Snapped to the actual roads between those buildings) ---
-    "INT01": (7.0840, 125.4852),  # Bagobo Road north of EBL Dormitory
-    "INT02": (7.0840, 125.4860),  # Bagobo Rd & road heading south from Oblation
-    "INT03": (7.0840, 125.4868),  # Bagobo Rd & Student Center Lane (by Kalimudan)
-    "INT04": (7.0858, 125.4869),  # Student Center Lane & University Ave (east)
-    "INT05": (7.0853, 125.4856),  # South-east side of Oblation Circle
-    "INT06": (7.0857, 125.4854),  # North-east side of Oblation Circle
-    "INT07": (7.0855, 125.4851),  # West side of Oblation Circle (by ADMIN)
-    "INT08": (7.0840, 125.4836),  # Bagobo Rd south of Library
-    "INT09": (7.0864, 125.4836),  # University Ave south of SOM
-    "INT10": (7.0864, 125.4823),  # University Ave junction south of CSM
-    "INT11": (7.0875, 125.4823),  # Road heading north toward Sports Complex
-    "INT12": (7.0882, 125.4832),  # East side of Sports Complex loop
-    "INT13": (7.0894, 125.4832),  # Northeast corner of Sports Complex loop
-    "INT14": (7.0894, 125.4818),  # Northwest corner of Sports Complex loop
-    "INT15": (7.0882, 125.4823),  # South entrance to Sports Complex / DHK
+    "INT01": (7.0842, 125.4857),  # Bagobo Road north of EBL Dormitory
+    "INT02": (7.0842, 125.4866),  # Bagobo Rd & road heading south from Oblation
+    "INT03": (7.0849, 125.4866),  # Bagobo Rd & Student Center Lane (by Kalimudan)
+    "INT04": (7.0862, 125.4868),  # Student Center Lane & University Ave (east)
+    "INT05": (7.0859, 125.4856),  # South-east side of Oblation Circle
+    "INT06": (7.0861, 125.4852),  # North-east side of Oblation Circle
+    "INT07": (7.0855, 125.4854),  # West side of Oblation Circle (by ADMIN)
+    "INT08": (7.0843, 125.4839),  # Bagobo Rd south of Library
+    "INT09": (7.0844, 125.4801),  # University Ave south of SOM
+    "INT10": (7.0844, 125.4777),  # University Ave junction south of CSM
+    "INT11": (7.0846, 125.4723),  # Road heading north toward Sports Complex
+    "INT12": (7.0870, 125.4721),  # East side of Sports Complex loop
+    "INT13": (7.0870, 125.4694),  # Northeast corner of Sports Complex loop
+    "INT14": (7.0848, 125.4694),  # Northwest corner of Sports Complex loop
+    "INT15": (7.0863, 125.4721),  # South entrance to Sports Complex / DHK
 }
 
 def main():
